@@ -60,10 +60,10 @@ main { padding-top: 80px; }
 .stream-kaart:hover::before { opacity: 1; }
 .stream-info h3 { font-size: 1.3rem; margin-bottom: 0.2rem; }
 .stream-info p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
-.play-knop { display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: rgba(255, 107, 0, 0.1); color: var(--accent); border: 1px solid var(--accent); padding: 0.8rem 1rem; border-radius: 12px; font-weight: 700; font-family: 'Outfit', sans-serif; font-size: 1rem; cursor: pointer; transition: 0.3s; width: 100%; }
-.play-knop:hover { background: var(--accent); color: white; box-shadow: 0 0 15px var(--accent-glow); }
-.play-knop.actief { background: var(--accent); color: white; box-shadow: 0 0 15px var(--accent-glow); }
-.play-knop.mini { width: auto; padding: 0.5rem; border-radius: 50%; margin-left: 1rem; }
+.zender-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent); font-weight: 700; font-size: 0.95rem; border-bottom: 1px solid transparent; padding-bottom: 2px; transition: 0.3s; }
+.zender-link:hover { color: #ff8c33; border-bottom-color: #ff8c33; }
+.zender-link .pijl { transition: transform 0.3s; }
+.zender-link:hover .pijl { transform: translate(2px, -2px); }
 
 .pagina-kop { text-align: center; padding: 6rem 2rem 3rem; }
 .pagina-kop h1 { font-size: 3.5rem; font-weight: 900; margin-bottom: 1rem; letter-spacing: -1px; }
@@ -154,55 +154,91 @@ section[id] { scroll-margin-top: 100px; }
 </section>
 
 <section class="streams-sectie" id="zenders">
-    <h2 class="sectie-titel">Onze zenders</h2>
+    <h2 class="sectie-titel">Zenders</h2>
     <div class="stream-grid">
         <div class="stream-kaart">
-            <div class="stream-info"><h3>Webradio Tuinman Friesland</h3><p>Maandag om 10:00 - 12:00</p></div>
-            <button class="play-knop" data-url="https://hostingbudgeteverestcast.nl:5190/stream"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Play</button>
+            <div class="stream-info">
+                <h3><a href="https://www.webradiotuinman.nl" target="_blank" rel="noopener noreferrer">Webradio Tuinman Friesland</a></h3>
+                <p>Maandag om 10:00 - 12:00</p>
+            </div>
+            <a class="zender-link" href="https://www.webradiotuinman.nl" target="_blank" rel="noopener noreferrer">Bezoek website <span class="pijl">↗</span></a>
         </div>
         <div class="stream-kaart">
-            <div class="stream-info"><h3>Atlantica Breda</h3><p>Maandag om 13:00 - 15:00</p></div>
-            <button class="play-knop" data-url="https://caster05.streampakket.com/proxy/atlantica?mp=/stream"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Play</button>
+            <div class="stream-info">
+                <h3><a href="https://www.atlanticabreda.nl" target="_blank" rel="noopener noreferrer">Atlantica Breda</a></h3>
+                <p>Maandag om 13:00 - 15:00</p>
+            </div>
+            <a class="zender-link" href="https://www.atlanticabreda.nl" target="_blank" rel="noopener noreferrer">Bezoek website <span class="pijl">↗</span></a>
         </div>
         <div class="stream-kaart">
-            <div class="stream-info"><h3>Timeless Radio</h3><p>Maandag om 13:00 - 15:00</p></div>
-            <button class="play-knop" data-url="https://stream-10.pmteurope.com:8004/stream"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Play</button>
+            <div class="stream-info">
+                <h3><a href="https://www.timelessradio.nl" target="_blank" rel="noopener noreferrer">Timeless Radio</a></h3>
+                <p>Maandag om 13:00 - 15:00</p>
+            </div>
+            <a class="zender-link" href="https://www.timelessradio.nl" target="_blank" rel="noopener noreferrer">Bezoek website <span class="pijl">↗</span></a>
         </div>
         <div class="stream-kaart">
-            <div class="stream-info"><h3>SuperMixFM</h3><p>Woensdag om 11:00 - 13:00</p></div>
-            <button class="play-knop" data-url="https://fayalobi.beheerstream.nl/8110/stream"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Play</button>
+            <div class="stream-info">
+                <h3><a href="https://www.supermixfm.nl" target="_blank" rel="noopener noreferrer">SuperMixFM</a></h3>
+                <p>Woensdag om 11:00 - 13:00</p>
+            </div>
+            <a class="zender-link" href="https://www.supermixfm.nl" target="_blank" rel="noopener noreferrer">Bezoek website <span class="pijl">↗</span></a>
         </div>
         <div class="stream-kaart">
-            <div class="stream-info"><h3>Radio Mexico</h3><p>Woensdag om 18:00 - 20:00</p></div>
-            <button class="play-knop" data-url="https://fra-pioneer08.dedicateware.com:2255/stream"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Play</button>
+            <div class="stream-info">
+                <h3><a href="https://www.radiomexico.nl" target="_blank" rel="noopener noreferrer">Radio Mexico</a></h3>
+                <p>Woensdag om 18:00 - 20:00</p>
+            </div>
+            <a class="zender-link" href="https://www.radiomexico.nl" target="_blank" rel="noopener noreferrer">Bezoek website <span class="pijl">↗</span></a>
         </div>
         <div class="stream-kaart">
-            <div class="stream-info"><h3>NijsRadio</h3><p>Vrijdag om 14:00 - 16:00</p></div>
-            <button class="play-knop" data-url="https://streammuziek.nl/listen/nijsradio/radio.mp3"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Play</button>
+            <div class="stream-info">
+                <h3><a href="https://www.nijsradio.nl" target="_blank" rel="noopener noreferrer">NijsRadio</a></h3>
+                <p>Vrijdag om 14:00 - 16:00</p>
+            </div>
+            <a class="zender-link" href="https://www.nijsradio.nl" target="_blank" rel="noopener noreferrer">Bezoek website <span class="pijl">↗</span></a>
         </div>
         <div class="stream-kaart">
-            <div class="stream-info"><h3>Radio MeerHits</h3><p>Vrijdag om 16:00 - 18:00</p></div>
-            <button class="play-knop" data-url="https://ams-pioneer02.dedicateware.com:2675/stream"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Play</button>
+            <div class="stream-info">
+                <h3><a href="https://www.radiomeerhits.nl" target="_blank" rel="noopener noreferrer">Radio MeerHits</a></h3>
+                <p>Vrijdag om 16:00 - 18:00</p>
+            </div>
+            <a class="zender-link" href="https://www.radiomeerhits.nl" target="_blank" rel="noopener noreferrer">Bezoek website <span class="pijl">↗</span></a>
         </div>
         <div class="stream-kaart">
-            <div class="stream-info"><h3>Rondia Music</h3><p>Vrijdag om 20:00 - 22:00</p></div>
-            <button class="play-knop" data-url="https://mars.streamerr.co:7094/stream"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Play</button>
+            <div class="stream-info">
+                <h3><a href="https://www.rondiamusic.nl" target="_blank" rel="noopener noreferrer">Rondia Music</a></h3>
+                <p>Vrijdag om 20:00 - 22:00</p>
+            </div>
+            <a class="zender-link" href="https://www.rondiamusic.nl" target="_blank" rel="noopener noreferrer">Bezoek website <span class="pijl">↗</span></a>
         </div>
         <div class="stream-kaart">
-            <div class="stream-info"><h3>ZeeuwsFM</h3><p>Zaterdag om 13:00 - 15:00</p></div>
-            <button class="play-knop" data-url="http://server-28.stream-server.nl:8838/stream"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Play</button>
+            <div class="stream-info">
+                <h3><a href="https://www.zeeuwsfm.nl" target="_blank" rel="noopener noreferrer">ZeeuwsFM</a></h3>
+                <p>Zaterdag om 13:00 - 15:00</p>
+            </div>
+            <a class="zender-link" href="https://www.zeeuwsfm.nl" target="_blank" rel="noopener noreferrer">Bezoek website <span class="pijl">↗</span></a>
         </div>
         <div class="stream-kaart">
-            <div class="stream-info"><h3>Radio Delecica</h3><p>Zaterdag om 20:00 - 22:00</p></div>
-            <button class="play-knop" data-url="https://server-28.stream-server.nl:2000/8910/stream"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Play</button>
+            <div class="stream-info">
+                <h3><a href="https://www.radiodelecica.nl" target="_blank" rel="noopener noreferrer">Radio Delecica</a></h3>
+                <p>Zaterdag om 20:00 - 22:00</p>
+            </div>
+            <a class="zender-link" href="https://www.radiodelecica.nl" target="_blank" rel="noopener noreferrer">Bezoek website <span class="pijl">↗</span></a>
         </div>
         <div class="stream-kaart">
-            <div class="stream-info"><h3>Maasduinen Radio</h3><p>Zondag om 10:00 - 12:00</p></div>
-            <button class="play-knop" data-url="https://radio.omroepmaasduinen.nl/listen/omroepmaasduinen/radio.mp3"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Play</button>
+            <div class="stream-info">
+                <h3><a href="https://www.omroepmaasduinen.nl" target="_blank" rel="noopener noreferrer">Maasduinen Radio</a></h3>
+                <p>Zondag om 10:00 - 12:00</p>
+            </div>
+            <a class="zender-link" href="https://www.omroepmaasduinen.nl" target="_blank" rel="noopener noreferrer">Bezoek website <span class="pijl">↗</span></a>
         </div>
         <div class="stream-kaart">
-            <div class="stream-info"><h3>HollandFM</h3><p>Zondag om 13:00 - 15:00</p></div>
-            <button class="play-knop" data-url="https://server2.inetcast.nl:2435/stream"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Play</button>
+            <div class="stream-info">
+                <h3><a href="https://www.hollandfm.nl" target="_blank" rel="noopener noreferrer">HollandFM</a></h3>
+                <p>Zondag om 13:00 - 15:00</p>
+            </div>
+            <a class="zender-link" href="https://www.hollandfm.nl" target="_blank" rel="noopener noreferrer">Bezoek website <span class="pijl">↗</span></a>
         </div>
     </div>
 </section>
@@ -313,65 +349,4 @@ section[id] { scroll-margin-top: 100px; }
 <section class="tekst-blok">
     <p>Heb je een vraag, wil je een verzoeknummer aanvragen of wil je samenwerken met Heel Hollands? Stuur een e-mail naar:</p>
     <p style="font-size: 1.3rem; text-align: center; margin: 2rem 0;">
-        <a href="mailto:bart.heelhollands@gmail.com">bart.heelhollands@gmail.com</a>
-    </p>
-    <p>We proberen zo snel mogelijk te reageren!</p>
-</section>
-
-    </main>
-    <footer class="site-footer">
-        <p>© 2026 Heel Hollands — Gemaakt met passie voor het Nederlandstalige lied 🧀</p>
-    </footer>
-    <audio id="audio-player" preload="none"></audio>
-    <script>
-(function () {
-    // Willekeurig weetje (op de homepage staat er server-side al één in de HTML voor Google)
-    var WEETJES = [
-        "Nederland heeft meer fietsen dan inwoners.",
-        "De naam 'Nederland' betekent 'laag land'.",
-        "Amsterdam heeft meer bruggen dan Venetië.",
-        "Het Nederlandse koningshuis stamt af van Willem van Oranje.",
-        "De VOC was in de 17e eeuw het grootste handelsbedrijf ter wereld.",
-        "Nederland telt 21 nationale parken.",
-        "De allereerste verkeerswet ter wereld kwam uit Nederland (1906).",
-        "Het Nederlandse volkslied, het Wilhelmus, is een van de oudste ter wereld."
-    ];
-    var weetje = document.getElementById('weetje');
-    if (weetje) {
-        weetje.textContent = WEETJES[Math.floor(Math.random() * WEETJES.length)];
-    }
-
-    // Audiospeler
-    var audio = document.getElementById('audio-player');
-    var huidigeKnop = null;
-
-    function resetKnop(knop) {
-        knop.innerHTML = knop.dataset.origineel;
-        knop.classList.remove('actief');
-        huidigeKnop = null;
-    }
-
-    var stopHtml = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
-
-    function speelStream(knop) {
-        if (huidigeKnop && huidigeKnop !== knop) { audio.pause(); resetKnop(huidigeKnop); }
-        if (huidigeKnop === knop) { audio.pause(); resetKnop(knop); return; }
-        audio.src = knop.dataset.url;
-        audio.play().catch(function (e) { console.log('Fout bij afspelen:', e); });
-        knop.innerHTML = knop.classList.contains('mini') ? stopHtml : stopHtml + ' Stop';
-        knop.classList.add('actief');
-        huidigeKnop = knop;
-    }
-
-    var knoppen = document.querySelectorAll('.play-knop[data-url]');
-    for (var i = 0; i < knoppen.length; i++) {
-        (function (knop) {
-            knop.dataset.origineel = knop.innerHTML;
-            knop.addEventListener('click', function () { speelStream(knop); });
-        })(knoppen[i]);
-    }
-})();
-
-    </script>
-</body>
-</html>
+        <a href="mailto:bart.heelhollands@gmail.com">bart.heelhollands@gmail.com
