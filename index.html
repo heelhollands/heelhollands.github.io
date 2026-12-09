@@ -113,7 +113,6 @@ section[id] { scroll-margin-top: 100px; }
     .pagina-kop h2 { font-size: 2.5rem; }
     section[id] { scroll-margin-top: 140px; }
 }
-
     </style>
     <script type="application/ld+json">
     {
@@ -349,4 +348,70 @@ section[id] { scroll-margin-top: 100px; }
 
 <section class="pagina-kop" id="contact">
     <h2>Contact</h2>
-    <p class="lead">
+    <p class="lead">Vragen, verzoeknummers of samenwerken? Neem contact op.</p>
+</section>
+<section class="tekst-blok">
+    <p>Heb je een vraag, wil je een verzoeknummer aanvragen of wil je samenwerken met Heel Hollands? Stuur een e-mail naar:</p>
+    <p style="font-size: 1.3rem; text-align: center; margin: 2rem 0;">
+        <a href="mailto:bart.heelhollands@gmail.com">bart.heelhollands@gmail.com</a>
+    </p>
+    <p>We proberen zo snel mogelijk te reageren!</p>
+</section>
+
+    </main>
+    <footer class="site-footer">
+        <p>© 2026 Heel Hollands — Gemaakt met passie voor het Nederlandstalige lied 🧀</p>
+    </footer>
+    <audio id="audio-player" preload="none"></audio>
+    <script>
+(function () {
+    // Willekeurig weetje
+    var WEETJES = [
+        "Nederland heeft meer fietsen dan inwoners.",
+        "De naam 'Nederland' betekent 'laag land'.",
+        "Amsterdam heeft meer bruggen dan Venetië.",
+        "Het Nederlandse koningshuis stamt af van Willem van Oranje.",
+        "De VOC was in de 17e eeuw het grootste handelsbedrijf ter wereld.",
+        "Nederland telt 21 nationale parken.",
+        "De allereerste verkeerswet ter wereld kwam uit Nederland (1906).",
+        "Het Nederlandse volkslied, het Wilhelmus, is een van de oudste ter wereld."
+    ];
+    var weetje = document.getElementById('weetje');
+    if (weetje) {
+        weetje.textContent = WEETJES[Math.floor(Math.random() * WEETJES.length)];
+    }
+
+    // Audiospeler
+    var audio = document.getElementById('audio-player');
+    var huidigeKnop = null;
+
+    function resetKnop(knop) {
+        knop.innerHTML = knop.dataset.origineel;
+        knop.classList.remove('actief');
+        huidigeKnop = null;
+    }
+
+    var stopHtml = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+
+    function speelStream(knop) {
+        if (huidigeKnop && huidigeKnop !== knop) { audio.pause(); resetKnop(huidigeKnop); }
+        if (huidigeKnop === knop) { audio.pause(); resetKnop(knop); return; }
+        audio.src = knop.dataset.url;
+        audio.load();
+        audio.play().catch(function (e) { console.log('Fout bij afspelen:', e); });
+        knop.innerHTML = knop.classList.contains('mini') ? stopHtml : stopHtml + ' Stop';
+        knop.classList.add('actief');
+        huidigeKnop = knop;
+    }
+
+    var knoppen = document.querySelectorAll('.play-knop[data-url]');
+    for (var i = 0; i < knoppen.length; i++) {
+        (function (knop) {
+            knop.dataset.origineel = knop.innerHTML;
+            knop.addEventListener('click', function () { speelStream(knop); });
+        })(knoppen[i]);
+    }
+})();
+    </script>
+</body>
+</html>
